@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --border: #E2E8F0;
+  --surface: #FFFFFF;
+  --surface2: #F1F5F9;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --ok: #10B981;
+  --warn: #F59E0B;
+  --crit: #EF4444;
+  --gold: #D4AC0D;
+  --sidebar-bg: #FFFFFF;
+  --card-shadow: rgba(15, 23, 42, 0.05);
+  --card-shadow-hover: rgba(15, 23, 42, 0.1);
+}
+
+.dark {
+  --background: #0B0F19;
+  --foreground: #F8FAFC;
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+  --border: #334155;
+  --surface: #111827;
+  --surface2: #1E293B;
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --ok: #10B981;
+  --warn: #F59E0B;
+  --crit: #EF4444;
+  --gold: #F59E0B;
+  --sidebar-bg: #111827;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: rgba(0, 0, 0, 0.5);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Dark ── */
+.dark ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #0B0F19;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* ── Cards (ms-card style from Streamlit) ── */
+.ms-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px var(--card-shadow), 0 2px 4px -2px var(--card-shadow);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+.ms-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px var(--card-shadow-hover), 0 4px 6px -4px var(--card-shadow-hover);
+}
+
+/* ── Context Bar ── */
+.context-bar {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Banners ── */
+.banner-ok { background: rgba(16, 185, 129, 0.08); color: var(--ok); padding: 12px; border-radius: 8px; border-left: 4px solid var(--ok); font-weight: 600; }
+.banner-warn { background: rgba(245, 158, 11, 0.08); color: var(--warn); padding: 12px; border-radius: 8px; border-left: 4px solid var(--warn); font-weight: 600; }
+.banner-crit { background: rgba(239, 68, 68, 0.08); color: var(--crit); padding: 12px; border-radius: 8px; border-left: 4px solid var(--crit); font-weight: 600; }
